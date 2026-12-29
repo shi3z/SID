@@ -1,12 +1,14 @@
 """What the model is shown of a screen: the whole picture once, afterwards only the rectangles that changed."""
 import base64
 import io
+import os
 
 from PIL import Image, ImageChops
 
 CELL = 16  # px: changes closer than this end up in the same rectangle
 MIN_SIDE = 32  # px: smaller crops are unreadable for the vision model, so they get some surroundings
 MAX_BOXES = 8
+FORCE_FULL = "/app/data/full_pictures"
 NOISE = 24  # per channel difference that JPEG artefacts stay below
 FULL_AT = 0.5  # changed share of the screen above which the whole picture is cheaper to understand
 
@@ -94,7 +96,8 @@ class Screen:
             return [{"type": "text", "text": f"The {self.name} screen looks the same as in the pictures you already have."}], "変化なし", False
         w, h = img.size
         share = sum(map(_area, boxes)) / (w * h) if known else 1
-        if not known or share > FULL_AT or self.sent + share > 1.5 or len(self.messages) > 8:
+        force = os.path.exists(FORCE_FULL)  # benchmarking switch: always send whole pictures
+        if not known or force or share > FULL_AT or self.sent + share > 1.5 or len(self.messages) > 8:
             for m in self.messages:  # superseded: keep only their text
                 if isinstance(m["content"], list):
                     m["content"] = "\n".join(p["text"] for p in m["content"] if p["type"] == "text") + "\n(pictures omitted)"
