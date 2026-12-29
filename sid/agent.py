@@ -25,7 +25,7 @@ from screen import Screen
 LLM_URL = os.environ.get("SID_LLM_URL", "http://host.docker.internal:8101/v1")
 LLM_KEY = os.environ.get("SID_LLM_KEY", "")
 MODEL = os.environ.get("SID_MODEL", "deepseek-v4.1-flash")
-MAX_STEPS = int(os.environ.get("SID_MAX_STEPS", "60"))
+MAX_STEPS = int(os.environ.get("SID_MAX_STEPS", "6000"))
 SPARSE = 5  # fewer UI elements than this: attach a screenshot automatically
 COMPACT_AT = int(os.environ.get("SID_COMPACT_TOKENS", "65536"))
 KEEP_TAIL = COMPACT_AT // 6  # tokens of the newest turns kept verbatim
