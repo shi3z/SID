@@ -42,6 +42,7 @@ The first start builds the Docker image, downloads the Android SDK into `sdk/` a
 |---|---|---|
 | `SID_PORT` | `8620` | Web UI port |
 | `SID_COMPACT_TOKENS` | `65536` | Compact the history above this size |
+| `SID_MAX_STEPS` | `6000` | Stop a task after this many steps |
 
 ## Using the web UI
 
@@ -82,6 +83,8 @@ browser ──tailnet──> container "sid" (only the web port is published)
 - **Mid-conversation system messages:** for instructions sent while a task runs and for manual takeovers.
 
 ## Compaction and search
+
+The × button on the phone and PC panels hides a screen and stops its video stream (the toggle buttons in the header bring it back); SID can still use both. To benchmark the changed-region mode, create `data/full_pictures` to force whole pictures.
 
 Above `SID_COMPACT_TOKENS`, everything but the latest turns becomes a bullet list. The bullets and the original transcript are saved in `data/memory/`. SID can search them with its `search_memory` tool, and you can search them from the web UI, also after a restart. If summarizing fails, the bullets are extracted from the action history instead.
 
